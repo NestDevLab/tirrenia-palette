@@ -5,12 +5,13 @@
   "type": "module",
   "files": [
     "dist/colors.css",
+    "dist/design-system.css",
     "dist/logos/"
   ],
   "scripts": {
     "dev": "vite",
     "build": "vite build && npm run build:assets",
-    "build:assets": "mkdir -p dist/logos && cp src/colors.css dist/colors.css && cp assets/logo-*.png assets/logo-*.svg dist/logos/ 2>/dev/null || true",
+    "build:assets": "mkdir -p dist/logos && cp src/colors.css src/design-system.css dist/ && cp assets/logo-*.png assets/logo-*.svg dist/logos/",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -24,4 +25,3 @@
     "vite": "^6.2.0"
   }
 }
-
