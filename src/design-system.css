@@ -1,0 +1,47 @@
+/* Import after colors.css. Components inherit the host application's typeface. */
+:root {
+  --tirrenia-space-1: .5rem;
+  --tirrenia-space-2: 1rem;
+  --tirrenia-space-3: 1.5rem;
+  --tirrenia-radius-card: 1rem;
+  --tirrenia-type-title: clamp(1.375rem, 3vw, 2rem);
+  --tirrenia-type-body: 1rem;
+  --tirrenia-action: var(--tirrenia-capri-blue);
+  --tirrenia-focus: var(--tirrenia-pompeian-red);
+}
+.tirrenia-card-grid {
+  display: grid;
+  gap: var(--tirrenia-space-2);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+}
+.tirrenia-card {
+  display: grid;
+  align-content: end;
+  gap: var(--tirrenia-space-1);
+  padding: var(--tirrenia-space-3);
+  border-radius: var(--tirrenia-radius-card);
+  color: var(--tirrenia-lava-black);
+  background: var(--tirrenia-cream-white);
+  font-size: var(--tirrenia-type-body);
+  text-align: start;
+}
+.tirrenia-card img {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  border-radius: calc(var(--tirrenia-radius-card) / 2);
+}
+.tirrenia-card strong {
+  font-size: var(--tirrenia-type-title);
+  line-height: 1.15;
+}
+.tirrenia-card[data-kind="feature"] { background: var(--tirrenia-sand-beige); }
+.tirrenia-card[data-kind="club"] { background: var(--tirrenia-action); color: var(--tirrenia-whitewash); }
+.tirrenia-card:focus-visible { outline: 3px solid var(--tirrenia-focus); outline-offset: 3px; }
+.tirrenia-cart-status {
+  border-inline-start: .3rem solid var(--tirrenia-action);
+  padding: var(--tirrenia-space-1) var(--tirrenia-space-2);
+  background: var(--tirrenia-app-surface);
+  color: var(--tirrenia-app-text);
+}
+.tirrenia-cart-status[data-connection="offline"] { border-color: var(--tirrenia-pompeian-red); }

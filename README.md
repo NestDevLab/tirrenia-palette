@@ -56,6 +56,12 @@ This workspace publishes a canonical CSS file containing only color custom prope
 body { background: var(--tirrenia-app-background, #F2F0E9); }
 ```
 
+### Design system styles
+
+Import `dist/design-system.css` after `dist/colors.css` to use the card grid,
+typography and spacing properties, and cart connection styles shown in the
+showcase.
+
 ### Available logos
 
 The package includes official brand logos in both PNG and SVG formats:

@@ -156,6 +156,30 @@ const paletteData: PaletteSectionData[] = [
 ];
 
 // --- APP ---
+function ComponentExamples() {
+  const [online, setOnline] = React.useState(true);
+  return (
+    <section className="mb-12" aria-labelledby="component-examples">
+      <h2 id="component-examples" className="text-3xl font-bold mb-4">App and kiosk components</h2>
+      <div className="tirrenia-card-grid">
+        <article className="tirrenia-card"><img src="assets/food.png" alt="" /><span>Category</span><strong>Al banco</strong></article>
+        <article className="tirrenia-card" data-kind="feature"><img src="assets/vesuvio.png" alt="" /><span>Featured card</span><strong>In evidenza</strong></article>
+        <article className="tirrenia-card" data-kind="club"><span>Member entry</span><strong>Club &amp; Carnet</strong></article>
+      </div>
+      <fieldset className="my-4">
+        <legend className="font-bold">Cart connection state</legend>
+        {['Online', 'Offline'].map((state, index) => <label key={state} className="mr-4">
+          <input type="radio" name="cart-connection" checked={online === (index === 0)}
+            onChange={() => setOnline(index === 0)} /> {state}
+        </label>)}
+      </fieldset>
+      <p className="tirrenia-cart-status" data-connection={online ? 'online' : 'offline'} role="status">
+        {online ? 'Ready to confirm your order.' : 'Cart saved. Reconnect to check prices and confirm.'}
+      </p>
+    </section>
+  );
+}
+
 const App: React.FC = () => {
   const [isGeneratingPdf, setIsGeneratingPdf] = React.useState(false);
 
@@ -217,7 +241,7 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen font-sans" style={{ color: 'var(--tirrenia-app-text, #1f2933)', backgroundColor: 'var(--tirrenia-app-background, #F2F0E9)' }}>
       <header className="py-12 px-4 text-center relative">
-        <h1 className="text-4xl md:text-5xl font-bold" style={{ color: 'var(--tirrenia-vesuvian-stone-gray, #4E4447)' }}>🎨 Complete Palette</h1>
+        <h1 className="text-4xl md:text-5xl font-bold" style={{ color: 'var(--tirrenia-vesuvian-stone-gray, #4E4447)' }}>Tirrenia Design System</h1>
         <p className="mt-2 text-xl" style={{ color: 'var(--tirrenia-app-muted, #64748b)' }}>Tirrenia / Campania Tradition</p>
         {/* logos */}
         <div className="space-y-8 mt-8">
@@ -295,6 +319,7 @@ const App: React.FC = () => {
         </div>
       </header>
       <main className="container mx-auto px-4 pb-16">
+        <ComponentExamples />
         <div className="space-y-16 lg:space-y-24">
           {paletteData.map(section => (
             <PaletteSection key={section.title} {...section} />
