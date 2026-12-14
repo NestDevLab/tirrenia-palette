@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && npm run build:assets",
-    "build:assets": "mkdir -p dist/logos && cp src/colors.css src/design-system.css dist/ && cp assets/logo-*.png assets/logo-*.svg dist/logos/",
+    "build:assets": "mkdir -p dist/logos dist/assets && cp index.tsx src/colors.css src/design-system.css dist/ && cp -R assets/. dist/assets/ && cp assets/logo-*.png assets/logo-*.svg dist/logos/",
     "preview": "vite preview"
   },
   "dependencies": {
